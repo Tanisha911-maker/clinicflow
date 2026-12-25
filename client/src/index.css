@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Tactile Light 3D Clay / SaaS Elevation */
+  .clay-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f1f7fe 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 20px 45px -15px rgba(14, 116, 144, 0.12),
+      0 6px 16px -4px rgba(15, 23, 42, 0.05),
+      inset 0 2px 4px rgba(255, 255, 255, 1),
+      inset 0 -3px 6px rgba(186, 230, 253, 0.35);
+  }
+
+  .clay-pill {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    border: 1px solid rgba(186, 230, 253, 0.8);
+    box-shadow:
+      0 10px 25px -8px rgba(2, 132, 199, 0.18),
+      inset 0 2px 3px rgba(255, 255, 255, 1);
+  }
+}
+
+@keyframes float3dSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes float3dBadge {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.02);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-float-3d {
+  animation: float3dSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-badge {
+  animation: float3dBadge 4.2s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
